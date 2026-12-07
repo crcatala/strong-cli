@@ -35,8 +35,6 @@ npm install
 
 # fast dev (bun runs TS natively — ~85 ms startup)
 bun src/cli.ts <command>
-# or without bun / fallback
-npx tsx src/cli.ts <command>
 
 # build + run (fastest: single compiled output, ~70 ms startup)
 npm run build
@@ -59,10 +57,9 @@ npm unlink -g @crcatala/strong-cli
 directory, so rerun `npm run build` after source changes before testing again.
 
 **Startup performance**: the *built* CLI and the bun dev path are roughly equivalent
-(~70–85 ms to first output). `npx tsx` adds ~400 ms of npm/npx/loader overhead on top,
-so use `bun src/cli.ts` (or the built `dist`) for interactive use. Data commands
-(`workouts`, `stats`, `export`) are dominated by network round-trips to the Strong
-backend regardless of runner.
+(~70–85 ms to first output), so use `bun src/cli.ts` (or the built `dist`) for
+interactive use. Data commands (`workouts`, `stats`, `export`) are dominated by
+network round-trips to the Strong backend regardless of runner.
 
 ## Authentication
 
