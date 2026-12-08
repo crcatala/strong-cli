@@ -15,7 +15,7 @@ import { OUTPUT_FORMATS } from './context.js'
 
 // Read the version from package.json so `--version` and the banner never drift
 // from the published artifact. The relative path resolves from both src/ (dev,
-// via bun/tsx) and dist/ (built), and npm always ships package.json at the root.
+// via bun) and dist/ (built), and npm always ships package.json at the root.
 const VERSION = (() => {
   try {
     const pkg = JSON.parse(
